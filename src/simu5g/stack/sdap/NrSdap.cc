@@ -29,7 +29,7 @@ Define_Module(NrSdap);
 
 void NrSdap::initialize()
 {
-    contextManager = QfiContextManager::getInstance();  // TODO FIXME singleton!
+    contextManager = new QfiContextManager();
     std::string configFile = par("qfiContextFile").stdstringValue();
     if (!configFile.empty()) {
         contextManager->loadFromFile(configFile);
@@ -200,5 +200,8 @@ void NrSdap::handleLowerPacket(inet::Packet *pkt)
     send(pkt, "DataPort$o");
 }
 
+  QfiContextManager* NrSdap::getContextManager() {
+    return contextManager;
+  }
 
 } //namespace

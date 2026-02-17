@@ -16,14 +16,6 @@
 
 using namespace simu5g;
 
-QfiContextManager* QfiContextManager::instance = nullptr;
-
-QfiContextManager* QfiContextManager::getInstance() {
-    if (!instance)
-        instance = new QfiContextManager();
-    return instance;
-}
-
 void QfiContextManager::registerQfiForCid(MacCid cid, int qfi) {
     cidToQfi_[cid] = qfi;
     qfiToCid_[qfi] = cid;

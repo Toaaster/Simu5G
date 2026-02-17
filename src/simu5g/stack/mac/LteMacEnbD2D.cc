@@ -18,6 +18,7 @@
 #include "simu5g/stack/mac/scheduler/LteSchedulerEnbUl.h"
 #include "simu5g/stack/mac/packet/LteSchedulingGrant.h"
 #include "simu5g/stack/mac/conflict_graph/DistanceBasedConflictGraph.h"
+#include "simu5g/stack/sdap/NrSdap.h"
 #include "simu5g/stack/packetFlowManager/PacketFlowManagerBase.h"
 
 namespace simu5g {
@@ -150,7 +151,7 @@ void LteMacEnbD2D::macPduUnmake(cPacket *cpkt)
         }
 
         EV << "LteMacEnbD2D: Lcid --->"<< (int)lcid << " Cid: " << cid <<endl;
-        QfiContextManager* mgr = QfiContextManager::getInstance();
+        QfiContextManager* mgr = ((NrSdap*)getParentModule()->getSubmodule("sdap"))->getContextManager();
         mgr->registerQfiForCid(cid, (int)lcid + 1);
 
         for (const auto& [cid, qfi] : mgr->getCidToQfiMap()) {

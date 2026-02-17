@@ -45,7 +45,7 @@ namespace simu5g {
 class NrSdap : public cSimpleModule
 {
   protected:
-    QfiContextManager* contextManager = nullptr;
+    QfiContextManager* contextManager;
     inet::ModuleRefByPar<ReflectiveQosTable> reflectiveQosTable;
     bool isUe = true;  // Node role: true for UE, false for gNB
 
@@ -56,6 +56,9 @@ class NrSdap : public cSimpleModule
     virtual void handleMessage(cMessage *msg) override;
     virtual void handleUpperPacket(inet::Packet *pkt);
     virtual void handleLowerPacket(inet::Packet *pkt);
+
+  public:
+    QfiContextManager* getContextManager();
 };
 
 } //namespace

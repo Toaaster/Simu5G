@@ -27,11 +27,8 @@ class QfiContextManager {
     std::map<int, QfiContext> qfiMap;            // QFI → QoS context
     std::map<MacCid, int> cidToQfi_;             // CID → QFI
     std::map<int, MacCid> qfiToCid_;             // QFI → CID
-    static QfiContextManager* instance;
 
   public:
-    static QfiContextManager* getInstance();
-
     void loadFromFile(const std::string& filename);
 
     // Register a single QFI ↔ CID pair

@@ -10,21 +10,19 @@
 //
 #include "simu5g/stack/mac/scheduling_modules/QoSAwareScheduler.h"
 #include "simu5g/stack/mac/scheduler/LteSchedulerEnb.h"
+#include "simu5g/stack/sdap/NrSdap.h"
 
 namespace simu5g {
 
 using namespace omnetpp;
 
 QoSAwareScheduler::QoSAwareScheduler(Binder* binder, double pfAlpha)
-    : LteScheduler(binder), pfAlpha_(pfAlpha)
-{
-    loadContextIfNeeded();
-}
+    : LteScheduler(binder), pfAlpha_(pfAlpha) {}
 
 void QoSAwareScheduler::loadContextIfNeeded()
 {
-    if (!contextLoaded_) {
-        qfiContextMgr_ = QfiContextManager::getInstance();  // singleton
+  if (!contextLoaded_) {
+        qfiContextMgr_ = ((NrSdap*)mac_->getParentModule()->getSubmodule("sdap"))->getContextManager();
         ASSERT(qfiContextMgr_ != nullptr);
         contextLoaded_ = true;
     }
@@ -45,7 +43,8 @@ double QoSAwareScheduler::computeQosWeightFromContext(const QfiContext& ctx)
 
 const QfiContext* QoSAwareScheduler::getQfiContextForCid(MacCid cid)
 {
-    if (!qfiContextMgr_) return nullptr;
+    if (!contextLoaded_)
+      loadContextIfNeeded();
     int qfi = qfiContextMgr_->getQfiForCid(cid);
     if (qfi < 0) {
         EV_WARN << "QoSAwareScheduler: No QFI registered for CID " << cid << "\n";
